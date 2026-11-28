@@ -7,9 +7,9 @@ function handle(req, res) {
   switch (req.method) {
     case 'GET':
       let html = fs.readFileSync('./index.html', 'utf8');
-      const postsHtml = posts
+const postsHtml = posts
         .map(post => {
-          const m = post.content.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s+/);
+          const m = post.content.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*/);
           const style = m ? ` style="color: #${m[1]};"` : '';
           const bodyText = m ? post.content.slice(m[0].length) : post.content;
           const text = escapeHtml(bodyText).replace(/\r?\n/g, '<br>');
@@ -36,7 +36,7 @@ function handle(req, res) {
         if (content) {
           posts.unshift({
             content: content,
-            createdAt: new Date().toLocaleTimeString('ja-JP')
+            createdAt: new Date().toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo' })
           });
           console.info(`新規投稿: ${content}`);
         }
