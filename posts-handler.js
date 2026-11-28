@@ -9,12 +9,11 @@ function handle(req, res) {
       let html = fs.readFileSync('./index.html', 'utf8');
 const postsHtml = posts
         .map(post => {
-          const m = post.content.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*/);
-          const style = m ? ` style="color: #${m[1]};"` : '';
+          const m = post.content.match(/^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\s*/);
+          const color = m ? ` color: #${m[1]};` : '';
           const bodyText = m ? post.content.slice(m[0].length) : post.content;
-          const text = escapeHtml(bodyText).replace(/\r?\n/g, '<br>');
 
-          return `<p${style}>${text} <small>(${post.createdAt})</small></p><hr>`;
+          return `<p style="white-space: pre-wrap;${color}">${escapeHtml(bodyText)}\n<small>(${post.createdAt})</small></p><hr>`;
         })
         .join('');
 
