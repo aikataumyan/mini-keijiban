@@ -1,0 +1,55 @@
+'use strict';
+const fs = require('node:fs');
+
+const posts = [];
+
+function handle(req, res) {
+  switch (req.method) {
+    case 'GET':
+      let html = fs.readFileSync('./index.html', 'utf8');
+      const postsHtml = posts
+        .map(post => `<p>${escapeHtml(post.content)} <small>(${post.createdAt})</small></p><hr>`)
+        .join('');
+
+      html = html.replace('{{POSTS}}', postsHtml || '<p>まだ投稿はありません</p>');
+
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(html);
+      break;
+
+    case 'POST':
+      let body = '';
+      req.on('data', chunk => {
+        body += chunk;
+      });
+      req.on('end', () => {
+        const params = new URLSearchParams(body);
+        const content = params.get('content');
+
+        if (content) {
+          posts.unshift({
+            content: content,
+            createdAt: new Date().toLocaleTimeString('ja-JP')
+          });
+          console.info(`新規投稿: ${content}`);
+        }
+
+        res.writeHead(303, { Location: '/posts' });
+        res.end();
+      });
+      break;
+
+    default:
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('未対応のメソッドです');
+      break;
+  }
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, match => ({
+    '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+  }[match]));
+}
+
+module.exports = { handle };
