@@ -20,7 +20,8 @@ const server = http.createServer((req, res) => {
   }
 });
 
-const port = 8000;
+const port = process.env.PORT || 8000;
+
 server.listen(port, () => {
   console.info(`サーバー起動中: http://localhost:${port}/posts`);
 });
