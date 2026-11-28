@@ -46,9 +46,14 @@ function handle(req, res) {
   }
 }
 
+// 修正後（文字列を連結する形にして自動変換を防ぎます）
 function escapeHtml(str) {
   return str.replace(/[&<>"']/g, match => ({
-    '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+    '&': '&' + 'amp;',
+    '<': '&' + 'lt;',
+    '>': '&' + 'gt;',
+    '"': '&' + 'quot;',
+    "'": '&' + '#39;'
   }[match]));
 }
 
