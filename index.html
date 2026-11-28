@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ミニ掲示板</title>
+</head>
+<body>
+  <h1>ミニ掲示板</h1>
+  <form method="post" action="/posts">
+    <div>
+      <textarea name="content" cols="40" rows="3" placeholder="メッセージを入力" required></textarea>
+    </div>
+    <div>
+      <button type="submit">送信</button>
+    </div>
+  </form>
+
+  <h2>投稿一覧</h2>
+  {{POSTS}}
+</body>
+</html>
